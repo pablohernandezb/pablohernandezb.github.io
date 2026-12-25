@@ -130,6 +130,18 @@ describe('language and theme preferences', () => {
     expect(document.querySelector('.education h3')).toHaveTextContent('Educación');
   });
 
+  it('links the resume PDF in the current language', async () => {
+    window.history.pushState({}, '', '/resume');
+    await renderApp();
+    const pdfLink = () => document.querySelector('#resume header a[href*="drive.google.com"]');
+    expect(pdfLink()).toHaveTextContent('Download PDF version');
+    expect(pdfLink().href).toContain('1fQHxyMC1WmspA0LpxFtkqrmwq_Znhx_U');
+
+    await click(document.querySelector('.language-toggle button[lang="es"]'));
+    expect(pdfLink()).toHaveTextContent('Descargar versión en PDF');
+    expect(pdfLink().href).toContain('181qATgO0OVG_i1cyMpwyDdbqqLWr2_c9');
+  });
+
   it('starts in the saved language', async () => {
     window.localStorage.setItem('language', 'es');
     await renderApp();

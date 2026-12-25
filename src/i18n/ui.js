@@ -102,7 +102,7 @@ const ui = {
       published: 'MMMM [de] YYYY',
     },
     resume: {
-      download: 'Descargar versión en PDF (en inglés)',
+      download: 'Descargar versión en PDF',
       present: 'ACTUALIDAD',
       nav: {
         education: 'Educación',

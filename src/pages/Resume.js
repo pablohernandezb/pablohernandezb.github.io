@@ -39,10 +39,15 @@ const content = {
   en: {
     title: 'Resume',
     description: "Pablo Hernandez Borges's Resume.",
+    // PDF version linked at the top of the page, one per language.
+    pdf: 'https://drive.google.com/file/d/1fQHxyMC1WmspA0LpxFtkqrmwq_Znhx_U/view?usp=sharing',
+    pdfName: 'Resume - Pablo Hernandez Borges.pdf',
   },
   es: {
     title: 'Currículum',
     description: 'Currículum de Pablo Hernández Borges.',
+    pdf: 'https://drive.google.com/file/d/181qATgO0OVG_i1cyMpwyDdbqqLWr2_c9/view?usp=sharing',
+    pdfName: 'Currículum - Pablo Hernández Borges.pdf',
   },
 };
 
@@ -59,7 +64,7 @@ const Resume = () => {
               <Link to="resume">{c.title}</Link>
             </h2>
             <p>
-              <a href="https://drive.google.com/file/d/1ZAaSrJMe5UaY3WlydLoicgLIH74Oz4cP/view?usp=sharing" download="Resume - Pablo Hernandez Borges.pdf">{t('resume.download')}</a>
+              <a href={c.pdf} download={c.pdfName}>{t('resume.download')}</a>
             </p>
             <div className="link-container">
               {sections.map(({ id }) => (
