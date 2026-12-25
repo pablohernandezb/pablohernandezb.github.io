@@ -43,7 +43,9 @@ $font: (
 );
 
 // Palette.
-$palette: (
+// Colors for each theme. base/_theme.scss turns them into CSS custom
+// properties, and [data-theme="dark"] on <html> switches between them.
+$palette-light: (
   bg: #ffffff,
   bg-alt: #f4f4f4,
   fg: #646464,
@@ -53,4 +55,34 @@ $palette: (
   border-bg: rgba(160, 160, 160, 0.075),
   border-alt: rgba(160, 160, 160, 0.65),
   accent: #2e59ba,
+  accent-tint: rgba(46, 89, 186, 0.05),
+);
+
+$palette-dark: (
+  bg: #1d2025,
+  bg-alt: #15171a,
+  fg: #a8adb5,
+  fg-bold: #e4e6ea,
+  fg-light: #7b818a,
+  border: rgba(160, 160, 160, 0.22),
+  border-bg: rgba(160, 160, 160, 0.06),
+  border-alt: rgba(160, 160, 160, 0.45),
+  accent: #7c9ff0,
+  accent-tint: rgba(124, 159, 240, 0.1),
+);
+
+// What the rest of the styles use via palette(key). These resolve at
+// runtime, so Sass color functions (darken, transparentize...) can't be
+// applied to them: add a new key to both palettes instead.
+$palette: (
+  bg: var(--color-bg),
+  bg-alt: var(--color-bg-alt),
+  fg: var(--color-fg),
+  fg-bold: var(--color-fg-bold),
+  fg-light: var(--color-fg-light),
+  border: var(--color-border),
+  border-bg: var(--color-border-bg),
+  border-alt: var(--color-border-alt),
+  accent: var(--color-accent),
+  accent-tint: var(--color-accent-tint),
 );

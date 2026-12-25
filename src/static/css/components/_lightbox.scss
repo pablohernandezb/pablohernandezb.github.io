@@ -1,0 +1,62 @@
+/* Lightbox */
+
+// The image viewer on the Maps and Posters pages (lightbox.js-react) renders its
+// controls (top-right toolbar, side arrows) as <button>s inside
+// `.lightboxContainer`. The global button style in _button.scss would draw an
+// outlined box around each one and recolor it, so undo that here and show a
+// faint highlight on hover instead. These rules only match inside the open
+// lightbox, so other buttons on the site keep their style.
+
+$lightbox-hover: rgba(255, 255, 255, 0.12);
+
+.lightboxContainer button {
+  border-radius: 6px;
+  box-shadow: none;
+  // Library's own color for the side arrows; the site text color is hard to see
+  // on the lightbox's dark overlay in the light theme. Toolbar icons set their
+  // own color, so this only affects the arrows.
+  color: silver !important;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $lightbox-hover;
+    box-shadow: none;
+    color: silver !important;
+  }
+}
+
+// Toolbar: drop the global button's fixed height and spaced uppercase text so
+// each button fits its icon, and move the icon's left margin onto the button so
+// the hover highlight is centered on the icon.
+.lightboxContainer [class*="_iconsHeader_"] {
+  button {
+    height: auto;
+    letter-spacing: normal;
+    line-height: normal;
+    margin-left: 0.6em;
+    text-transform: none;
+  }
+
+  svg {
+    margin-left: 0;
+  }
+}
+
+// Side arrows: the library forces a transparent background on these buttons and
+// pads them unevenly, so highlight the arrow glyph itself. The negative margin
+// cancels the padding, so the arrows don't move; line-height: 1 stops the
+// inherited button line-height from stretching the highlight.
+.lightboxContainer [class*="_prev1_"],
+.lightboxContainer [class*="_next1_"] {
+  > span {
+    border-radius: 6px;
+    line-height: 1;
+    margin: -0.4em -0.6em;
+    padding: 0.4em 0.6em;
+  }
+
+  &:hover > span,
+  &:focus-visible > span {
+    background-color: $lightbox-hover;
+  }
+}

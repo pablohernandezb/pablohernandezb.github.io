@@ -16,7 +16,7 @@ const data = [
   },
   {
     link: 'https://github.com/pablohernandezb',
-    label: 'Github',
+    label: 'GitHub',
     icon: faGithub,
   },
   {
@@ -41,7 +41,7 @@ const data = [
   },
   {
     link: 'mailto:pablohernandezb@gmail.com',
-    label: 'Email',
+    label: { en: 'Email', es: 'Correo electrónico' },
     icon: faEnvelope,
   },
 ];

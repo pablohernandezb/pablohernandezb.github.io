@@ -1,3 +1,6 @@
+@use "../libs/functions" as *;
+@use "../libs/skel" as *;
+
 ///
 /// Future Imperfect by HTML5 UP
 /// html5up.net | @ajlkn
@@ -10,7 +13,7 @@
   .logo {
     border-bottom: 0;
     display: inline-block;
-    margin: 0 0 (_size(element-margin) * 0.5) 0;
+    margin: 0 0 (size(element-margin) * 0.5) 0;
     overflow: hidden;
     position: relative;
 
@@ -24,7 +27,7 @@
   header {
     h2 {
       font-size: 1.5em;
-      font-weight: _font(weight-heading-extrabold);
+      font-weight: font(weight-heading-extrabold);
     }
 
     p {
@@ -33,7 +36,7 @@
   }
 
   @include breakpoint(large) {
-    margin: 0 0 _size(section-spacing) 0;
+    margin: 0 0 size(section-spacing) 0;
     text-align: center;
 
     header {
@@ -48,7 +51,7 @@
   }
 
   @include breakpoint(small) {
-    margin: 0 0 _size(section-spacing-small) 0;
+    margin: 0 0 size(section-spacing-small) 0;
     padding: 1.25em 0;
 
     > :last-child {
@@ -56,7 +59,7 @@
     }
 
     .logo {
-      margin: 0 0 (_size(element-margin) * 0.25) 0;
+      margin: 0 0 (size(element-margin) * 0.25) 0;
     }
 
     header {

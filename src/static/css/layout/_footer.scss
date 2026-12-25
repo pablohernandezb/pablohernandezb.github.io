@@ -1,3 +1,5 @@
+@use "../libs/functions" as *;
+
 ///
 /// Future Imperfect by HTML5 UP
 /// html5up.net | @ajlkn
@@ -8,15 +10,15 @@
 
 #footer {
   .icons {
-    color: _palette(fg-light);
+    color: palette(fg-light);
   }
 
   .copyright {
-    color: _palette(fg-light);
-    font-family: _font(family-heading);
+    color: palette(fg-light);
+    font-family: font(family-heading);
     font-size: 0.5em;
-    font-weight: _font(weight-heading);
-    letter-spacing: _font(kerning-heading);
+    font-weight: font(weight-heading);
+    letter-spacing: font(kerning-heading);
     text-transform: uppercase;
   }
 

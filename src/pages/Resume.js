@@ -20,48 +20,63 @@ import courses from '../data/resume/courses';
 import degrees from '../data/resume/degrees';
 import work from '../data/resume/work';
 import { skills, categories } from '../data/resume/skills';
+import { useLanguage } from '../i18n/LanguageContext';
 
-// NOTE: sections are displayed in order defined.
-const sections = {
-  Education: () => <Education data={degrees} />,
-  Experience: () => <Experience data={work} />,
-  Skills: () => <Skills skills={skills} categories={categories} />,
-  Research: () => <Research data={research} />,
-  Workshops: () => <Workshops data={workshops} />,
-  Courses: () => <Courses data={courses} />,
-  Awards: () => <Awards data={awards} />,
-  References: () => <References />,
+// NOTE: sections are displayed in order defined. Each id is also the anchor
+// (#education) and the key of its label in `resume.nav` in src/i18n/ui.js.
+const sections = [
+  { id: 'education', Section: Education, props: { data: degrees } },
+  { id: 'experience', Section: Experience, props: { data: work } },
+  { id: 'skills', Section: Skills, props: { skills, categories } },
+  { id: 'research', Section: Research, props: { data: research } },
+  { id: 'workshops', Section: Workshops, props: { data: workshops } },
+  { id: 'courses', Section: Courses, props: { data: courses } },
+  { id: 'awards', Section: Awards, props: { data: awards } },
+  { id: 'references', Section: References, props: {} },
+];
+
+const content = {
+  en: {
+    title: 'Resume',
+    description: "Pablo Hernandez Borges's Resume.",
+  },
+  es: {
+    title: 'Currículum',
+    description: 'Currículum de Pablo Hernandez Borges.',
+  },
 };
 
-const Resume = () => (
-  <Main
-    title="Resume"
-    description="Pablo Hernandez Borges's Resume."
-  >
-    <article className="post" id="resume">
-      <header>
-        <div className="title">
-          <h2>
-            <Link to="resume">Resume</Link>
-          </h2>
-          <p>
-            <a href="https://drive.google.com/file/d/1ZAaSrJMe5UaY3WlydLoicgLIH74Oz4cP/view?usp=sharing" download="Resume - Pablo Hernandez Borges.pdf">Download PDF version</a>
-          </p>
-          <div className="link-container">
-            {Object.keys(sections).map((sec) => (
-              <h4 key={sec}>
-                <a href={`#${sec.toLowerCase()}`}>{sec}</a>
-              </h4>
-            ))}
+const Resume = () => {
+  const { t, localize } = useLanguage();
+  const c = localize(content);
+
+  return (
+    <Main title={c.title} description={c.description}>
+      <article className="post" id="resume">
+        <header>
+          <div className="title">
+            <h2>
+              <Link to="resume">{c.title}</Link>
+            </h2>
+            <p>
+              <a href="https://drive.google.com/file/d/1ZAaSrJMe5UaY3WlydLoicgLIH74Oz4cP/view?usp=sharing" download="Resume - Pablo Hernandez Borges.pdf">{t('resume.download')}</a>
+            </p>
+            <div className="link-container">
+              {sections.map(({ id }) => (
+                <h4 key={id}>
+                  <a href={`#${id}`}>{t(`resume.nav.${id}`)}</a>
+                </h4>
+              ))}
+            </div>
           </div>
-        </div>
-      </header>
-      {Object.entries(sections).map(([name, Section]) => (
-        <Section key={name} />
-      ))}
-      <ScrollToTopButton />
-    </article>
-  </Main>
-);
+        </header>
+        {sections.map(({ id, Section, props }) => (
+          <Section key={id} {...localize(props)} />
+        ))}
+        <ScrollToTopButton />
+      </article>
+    </Main>
+  );
+};
 
 export default Resume;

@@ -1,3 +1,7 @@
+@use "../libs/functions" as *;
+@use "../libs/mixins" as *;
+@use "../libs/skel" as *;
+
 ///
 /// Future Imperfect by HTML5 UP
 /// html5up.net | @ajlkn
@@ -13,15 +17,15 @@ body {
 #header {
   @include vendor("display", "flex");
   @include vendor("justify-content", "space-between");
-  background-color: _palette(bg);
-  border-bottom: solid 1px _palette(border);
+  background-color: palette(bg);
+  border-bottom: solid 1px palette(border);
   height: 3.5em;
   left: 0;
   line-height: 3.5em;
   position: fixed;
   top: 0;
   width: 100%;
-  z-index: _misc(z-index-base);
+  z-index: misc(z-index-base);
 
   a {
     color: inherit;
@@ -52,7 +56,7 @@ body {
 
   .links {
     @include vendor("flex", "1");
-    border-left: solid 1px _palette(border);
+    border-left: solid 1px palette(border);
     height: inherit;
     line-height: inherit;
     margin-left: 1.5em;
@@ -61,7 +65,7 @@ body {
 
     ul {
       li {
-        border-left: solid 1px _palette(border);
+        border-left: solid 1px palette(border);
         line-height: 1;
         margin-left: 1em;
         padding-left: 1em;
@@ -74,10 +78,10 @@ body {
 
         a {
           border-bottom: 0;
-          font-family: _font(family-heading);
+          font-family: font(family-heading);
           font-size: 0.7em;
-          font-weight: _font(weight-heading);
-          letter-spacing: _font(kerning-heading);
+          font-weight: font(weight-heading);
+          letter-spacing: font(kerning-heading);
           text-transform: uppercase;
         }
       }
@@ -94,7 +98,7 @@ body {
       line-height: inherit;
 
       li {
-        border-left: solid 1px _palette(border);
+        border-left: solid 1px palette(border);
         height: inherit;
         line-height: inherit;
         white-space: nowrap;
@@ -116,7 +120,7 @@ body {
         > a {
           @include icon;
           border-bottom: 0;
-          color: _palette(fg-light);
+          color: palette(fg-light);
           overflow: hidden;
           position: relative;
           text-indent: 4em;
@@ -138,12 +142,6 @@ body {
     }
   }
 
-  @include breakpoint(medium) {
-    .links {
-      display: none;
-    }
-  }
-
   @include breakpoint(small) {
     height: 2.75em;
     line-height: 2.75em;
@@ -156,6 +154,140 @@ body {
       .search {
         display: none;
       }
+    }
+  }
+}
+
+/* Preferences: language and theme toggles */
+
+// Shared look. Placement differs between the header and the phone menu.
+.language-toggle button,
+.theme-toggle {
+  background: none;
+  box-shadow: none;
+  color: palette(fg) !important;
+  height: auto;
+  line-height: inherit;
+  padding: 0;
+
+  &:hover {
+    box-shadow: none;
+    color: palette(accent) !important;
+  }
+
+  &:focus-visible {
+    outline: solid 2px palette(accent);
+    outline-offset: -2px;
+  }
+}
+
+.language-toggle {
+  @include vendor("display", "flex");
+
+  button {
+    font-size: 0.7em;
+    padding: 0 0.45em;
+
+    // Underline drawn by hand: text-decoration would also underline the
+    // letter-spacing after the last letter, so the line would overhang it.
+    // The line ends one letter-spacing short of the text box instead.
+    .language-code {
+      position: relative;
+    }
+
+    &.active {
+      color: palette(fg-bold) !important;
+
+      .language-code:after {
+        background-color: currentColor;
+        bottom: -0.25em;
+        content: "";
+        height: 1px;
+        left: 0;
+        position: absolute;
+        right: font(kerning-heading);
+      }
+    }
+  }
+}
+
+.theme-toggle {
+  font-size: 1em;
+  letter-spacing: 0;
+
+  svg {
+    fill: none;
+    height: 1.05em;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+    vertical-align: middle;
+    width: 1.05em;
+  }
+}
+
+#header .preferences {
+  @include vendor("display", "flex");
+  height: inherit;
+  line-height: inherit;
+  margin-left: auto;
+
+  > * {
+    border-left: solid 1px palette(border);
+    height: inherit;
+  }
+
+  button {
+    height: inherit;
+  }
+
+  .language-toggle {
+    padding: 0 0.8em;
+  }
+
+  .theme-toggle {
+    width: 3.25em;
+  }
+}
+
+// The nav links collapse into the hamburger menu below $nav-collapse-width,
+// the narrowest width where the longest labels (Spanish) still fit on one
+// line next to the toggles. Re-check it if you change the nav labels.
+$nav-collapse-width: 1140px;
+
+@media screen and (max-width: $nav-collapse-width) {
+  #header .links {
+    display: none;
+  }
+
+  // Leave room for the fixed-position hamburger button on the right.
+  #header .preferences {
+    border-right: solid 1px palette(border);
+    margin-right: 3.25em;
+  }
+}
+
+// Phones: no room in the header, so the toggles move into the menu.
+.hamburger-ul .hamburger-preferences {
+  display: none !important;
+}
+
+@include breakpoint(small) {
+  #header .preferences {
+    display: none;
+  }
+
+  .hamburger-ul .hamburger-preferences {
+    @include vendor("display", "flex !important");
+    @include vendor("align-items", "center");
+    @include vendor("justify-content", "space-between");
+    border-top: dotted 1px palette(border);
+    margin: 1.5em 0 0 0;
+    padding: 1.5em 0 0 0;
+
+    .language-toggle {
+      margin-left: -0.45em;
     }
   }
 }
@@ -182,14 +314,14 @@ body {
 
 /* General sidebar styles */
 .bm-menu {
-  background: _palette(bg);
+  background: palette(bg);
   padding: 2.5em 1.5em 0;
   font-size: 1.15em;
 }
 
 /* Wrapper for item list */
 .bm-item-list {
-  color: _palette(fg-bold);
+  color: palette(fg-bold);
   padding: 0.8em;
   font-family: "Raleway", Helvetica, sans-serif;
 }
@@ -228,7 +360,7 @@ body {
   display: none;
 }
 
-@include breakpoint(medium) {
+@media screen and (max-width: $nav-collapse-width) {
   .hamburger-container {
     display: initial;
   }

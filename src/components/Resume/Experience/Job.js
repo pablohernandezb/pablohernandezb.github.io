@@ -1,48 +1,53 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import dayjs from 'dayjs';
 import Markdown from 'markdown-to-jsx';
+
+import { useLanguage } from '../../../i18n/LanguageContext';
 
 const Job = ({
   data: {
     name, position, url, startDate, endDate, summary, highlights,
   },
-}) => (
-  <article className="jobs-container">
-    <header>
-      <h4>
-        {position} - <a href={url}>{name}</a>
-      </h4>
-      <p className="daterange">
-        {' '}
-        {dayjs(startDate).format('MMMM YYYY')} -{' '}
-        {endDate ? dayjs(endDate).format('MMMM YYYY') : 'PRESENT'}
-      </p>
-    </header>
-    {summary ? (
-      <Markdown
-        options={{
-          overrides: {
-            p: {
-              props: {
-                className: 'summary',
+}) => {
+  const { t, formatDate } = useLanguage();
+
+  return (
+    <article className="jobs-container">
+      <header>
+        <h4>
+          {position} - <a href={url}>{name}</a>
+        </h4>
+        <p className="daterange">
+          {' '}
+          {formatDate(startDate, 'monthYear')} -{' '}
+          {endDate ? formatDate(endDate, 'monthYear') : t('resume.present')}
+        </p>
+      </header>
+      {summary ? (
+        <Markdown
+          options={{
+            overrides: {
+              p: {
+                props: {
+                  className: 'summary',
+                },
               },
             },
-          },
-        }}
-      >
-        {summary}
-      </Markdown>
-    ) : null}
-    {highlights ? (
-      <ul className="points">
-        {highlights.map((highlight) => (
-          <li key={highlight}>{highlight}</li>
-        ))}
-      </ul>
-    ) : null}
-  </article>
-);
+          }}
+        >
+          {summary}
+        </Markdown>
+      ) : null}
+      {highlights ? (
+        <ul className="points">
+          {highlights.map((highlight) => (
+            <li key={highlight}>{highlight}</li>
+          ))}
+        </ul>
+      ) : null}
+    </article>
+  );
+};
 
 Job.propTypes = {
   data: PropTypes.shape({

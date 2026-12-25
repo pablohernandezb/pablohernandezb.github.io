@@ -3,8 +3,11 @@ import PropTypes from 'prop-types';
 
 import CategoryButton from './Skills/CategoryButton';
 import SkillBar from './Skills/SkillBar';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 const Skills = ({ skills, categories }) => {
+  const { t } = useLanguage();
+  const categoryLabels = t('resume.skillCategories');
   const initialButtons = Object.fromEntries(
     [['All', false]].concat(categories.map(({ name }) => [name, false])),
   );
@@ -54,6 +57,7 @@ const Skills = ({ skills, categories }) => {
   const getButtons = () => Object.keys(buttons).map((key) => (
     <CategoryButton
       label={key}
+      text={categoryLabels[key.trim()] || key}
       key={key}
       active={buttons}
       handleClick={handleChildClick}

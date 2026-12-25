@@ -3,7 +3,7 @@ const data = [
   {
     image: '/images/maps/map_caprockcanions.webp',
     desc:
-      'Caprock Canions State Park, Texas',
+      'Caprock Canyons State Park, Texas',
   },
   {
     image: '/images/maps/map_tornado_damage_anderson_tx.webp',

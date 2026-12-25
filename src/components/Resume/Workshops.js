@@ -2,18 +2,23 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 import Training from './Workshops/Training';
+import { useLanguage } from '../../i18n/LanguageContext';
 
-const Workshops = ({ data }) => (
-  <div className="workshops">
-    <div className="link-to" id="workshops" />
-    <div className="title">
-      <h3>Workshops and Professional Training</h3>
+const Workshops = ({ data }) => {
+  const { t } = useLanguage();
+
+  return (
+    <div className="workshops">
+      <div className="link-to" id="workshops" />
+      <div className="title">
+        <h3>{t('resume.headings.workshops')}</h3>
+      </div>
+      {data.map((training) => (
+        <Training data={training} key={`${training.name}-${training.date}`} />
+      ))}
     </div>
-    {data.map((training) => (
-      <Training data={training} key={`${training.name}-${training.date}`} />
-    ))}
-  </div>
-);
+  );
+};
 
 Workshops.propTypes = {
   data: PropTypes.arrayOf(

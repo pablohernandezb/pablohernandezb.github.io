@@ -1,3 +1,6 @@
+@use "../libs/functions" as *;
+@use "../libs/skel" as *;
+
 ///
 /// Future Imperfect by HTML5 UP
 /// html5up.net | @ajlkn
@@ -25,7 +28,7 @@ body {
 }
 
 body {
-  background: _palette(bg-alt);
+  background: palette(bg-alt);
 
   // Prevents animation/transition "flicker" on page load.
   // Automatically added/removed by js/main.js.

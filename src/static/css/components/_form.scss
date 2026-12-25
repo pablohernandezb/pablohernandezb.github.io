@@ -1,3 +1,7 @@
+@use "../libs/functions" as *;
+@use "../libs/mixins" as *;
+@use "../libs/skel" as *;
+
 ///
 /// Future Imperfect by HTML5 UP
 /// html5up.net | @ajlkn
@@ -7,19 +11,19 @@
 /* Form */
 
 form {
-  margin: 0 0 _size(element-margin) 0;
+  margin: 0 0 size(element-margin) 0;
 
   &.search {
     @include icon;
     position: relative;
 
     &:before {
-      color: _palette(fg-light);
+      color: palette(fg-light);
       content: "\f002";
       display: block;
-      height: _size(element-height);
+      height: size(element-height);
       left: 0;
-      line-height: _size(element-height);
+      line-height: size(element-height);
       position: absolute;
       text-align: center;
       top: 0;
@@ -33,11 +37,11 @@ form {
 }
 
 label {
-  color: _palette(fg-bold);
+  color: palette(fg-bold);
   display: block;
   font-size: 0.9em;
-  font-weight: _font(weight-bold);
-  margin: 0 0 (_size(element-margin) * 0.5) 0;
+  font-weight: font(weight-bold);
+  margin: 0 0 (size(element-margin) * 0.5) 0;
 }
 
 input[type="text"],
@@ -47,9 +51,9 @@ input[type="tel"],
 select,
 textarea {
   @include vendor("appearance", "none");
-  background: _palette(border-bg);
+  background: palette(border-bg);
   border: none;
-  border: solid 1px _palette(border);
+  border: solid 1px palette(border);
   border-radius: 0;
   color: inherit;
   display: block;
@@ -63,8 +67,8 @@ textarea {
   }
 
   &:focus {
-    border-color: _palette(accent);
-    box-shadow: inset 0 0 0 1px _palette(accent);
+    border-color: palette(accent);
+    box-shadow: inset 0 0 0 1px palette(accent);
   }
 }
 
@@ -74,17 +78,17 @@ textarea {
   position: relative;
 
   &:before {
-    color: _palette(border);
+    color: palette(border);
     content: "\f078";
     display: block;
-    height: _size(element-height);
-    line-height: _size(element-height);
+    height: size(element-height);
+    line-height: size(element-height);
     pointer-events: none;
     position: absolute;
     right: 0;
     text-align: center;
     top: 0;
-    width: _size(element-height);
+    width: size(element-height);
   }
 
   select::-ms-expand {
@@ -96,7 +100,7 @@ input[type="text"],
 input[type="password"],
 input[type="email"],
 select {
-  height: _size(element-height);
+  height: size(element-height);
 }
 
 textarea {
@@ -115,43 +119,43 @@ input[type="radio"] {
 
   & + label {
     @include icon;
-    color: _palette(fg);
+    color: palette(fg);
     cursor: pointer;
     display: inline-block;
     font-size: 1em;
-    font-weight: _font(weight);
-    padding-left: (_size(element-height) * 0.6) + 0.75em;
+    font-weight: font(weight);
+    padding-left: (size(element-height) * 0.6) + 0.75em;
     padding-right: 0.75em;
     position: relative;
 
     &:before {
-      background: _palette(border-bg);
-      border: solid 1px _palette(border);
+      background: palette(border-bg);
+      border: solid 1px palette(border);
       content: "";
       display: inline-block;
-      height: (_size(element-height) * 0.6);
+      height: (size(element-height) * 0.6);
       left: 0;
-      line-height: (_size(element-height) * 0.575);
+      line-height: (size(element-height) * 0.575);
       position: absolute;
       text-align: center;
       top: 0;
-      width: (_size(element-height) * 0.6);
+      width: (size(element-height) * 0.6);
     }
   }
 
   &:checked + label {
     &:before {
-      background: _palette(fg-bold);
-      border-color: _palette(fg-bold);
-      color: _palette(bg);
+      background: palette(fg-bold);
+      border-color: palette(fg-bold);
+      color: palette(bg);
       content: "\f00c";
     }
   }
 
   &:focus + label {
     &:before {
-      border-color: _palette(accent);
-      box-shadow: 0 0 0 1px _palette(accent);
+      border-color: palette(accent);
+      box-shadow: 0 0 0 1px palette(accent);
     }
   }
 }
@@ -172,26 +176,26 @@ input[type="radio"] {
 }
 
 ::-webkit-input-placeholder {
-  color: _palette(fg-light) !important;
+  color: palette(fg-light) !important;
   opacity: 1;
 }
 
 :-moz-placeholder {
-  color: _palette(fg-light) !important;
+  color: palette(fg-light) !important;
   opacity: 1;
 }
 
 ::-moz-placeholder {
-  color: _palette(fg-light) !important;
+  color: palette(fg-light) !important;
   opacity: 1;
 }
 
 :-ms-input-placeholder {
-  color: _palette(fg-light) !important;
+  color: palette(fg-light) !important;
   opacity: 1;
 }
 
 .formerize-placeholder {
-  color: _palette(fg-light) !important;
+  color: palette(fg-light) !important;
   opacity: 1;
 }

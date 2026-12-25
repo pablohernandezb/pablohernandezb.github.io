@@ -1,13 +1,16 @@
 const degrees = [
   {
     school: 'Texas Tech University',
-    degree: 'PhD and MA in Political Science (minor in Applied Statistics)',
+    degree: {
+      en: 'PhD and MA in Political Science (minor in Applied Statistics)',
+      es: 'Doctorado (PhD) y Maestría (MA) en Ciencia Política (minor en Estadística Aplicada)',
+    },
     link: 'https://ttu.edu',
     year: 2023,
   },
   {
-    school: 'Universidad Simon Bolivar',
-    degree: 'BS in Computer Engineering',
+    school: { en: 'Universidad Simon Bolivar', es: 'Universidad Simón Bolívar' },
+    degree: { en: 'BS in Computer Engineering', es: 'Ingeniería de la Computación' },
     link: 'https://www.usb.ve',
     year: 2018,
   },

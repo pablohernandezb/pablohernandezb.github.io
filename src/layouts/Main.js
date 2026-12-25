@@ -7,27 +7,32 @@ import LightboxInit from '../components/Template/LightboxInit';
 import Navigation from '../components/Template/Navigation';
 import SideBar from '../components/Template/SideBar';
 import ScrollToTop from '../components/Template/ScrollToTop';
+import { useLanguage } from '../i18n/LanguageContext';
 
-const Main = (props) => (
-  <HelmetProvider>
-    <Analytics />
-    <LightboxInit />
-    <ScrollToTop />
-    <Helmet
-      titleTemplate="%s | Pablo Hernandez Borges"
-      defaultTitle="Pablo Hernandez Borges"
-      defer={false}
-    >
-      {props.title && <title>{props.title}</title>}
-      <meta name="description" content={props.description} />
-    </Helmet>
-    <div id="wrapper">
-      <Navigation />
-      <div id="main">{props.children}</div>
-      {props.fullPage ? null : <SideBar />}
-    </div>
-  </HelmetProvider>
-);
+const Main = (props) => {
+  const { t } = useLanguage();
+
+  return (
+    <HelmetProvider>
+      <Analytics />
+      <LightboxInit />
+      <ScrollToTop />
+      <Helmet
+        titleTemplate="%s | Pablo Hernandez Borges"
+        defaultTitle="Pablo Hernandez Borges"
+        defer={false}
+      >
+        {props.title && <title>{props.title}</title>}
+        <meta name="description" content={props.description || t('meta.description')} />
+      </Helmet>
+      <div id="wrapper">
+        <Navigation />
+        <div id="main">{props.children}</div>
+        {props.fullPage ? null : <SideBar />}
+      </div>
+    </HelmetProvider>
+  );
+};
 
 Main.propTypes = {
   children: PropTypes.oneOfType([
@@ -43,7 +48,7 @@ Main.defaultProps = {
   children: null,
   fullPage: false,
   title: null,
-  description: "Pablo Hernandez Borges's personal website.",
+  description: null, // falls back to the translated site description
 };
 
 export default Main;

@@ -1,3 +1,6 @@
+@use "../libs/functions" as *;
+@use "../libs/skel" as *;
+
 ///
 /// Future Imperfect by HTML5 UP
 /// html5up.net | @ajlkn
@@ -7,14 +10,14 @@
 /* Sidebar */
 
 #sidebar {
-  margin-right: _size(section-spacing);
+  margin-right: size(section-spacing);
   min-width: 22em;
   width: 22em;
 
   > * {
-    border-top: solid 1px _palette(border);
-    margin: _size(section-spacing) 0 0 0;
-    padding: _size(section-spacing) 0 0 0;
+    border-top: solid 1px palette(border);
+    margin: size(section-spacing) 0 0 0;
+    padding: size(section-spacing) 0 0 0;
   }
 
   > :first-child {
@@ -24,10 +27,10 @@
   }
 
   @include breakpoint(large) {
-    border-top: solid 1px _palette(border);
-    margin: _size(section-spacing) 0 0 0;
+    border-top: solid 1px palette(border);
+    margin: size(section-spacing) 0 0 0;
     min-width: 0;
-    padding: _size(section-spacing) 0 0 0;
+    padding: size(section-spacing) 0 0 0;
     width: 100%;
   }
 }

@@ -1,0 +1,23 @@
+@use "../libs/vars" as *;
+
+/* Theme */
+
+// Light is the default. The inline script in public/index.html (and then
+// ThemeContext) sets data-theme on <html> from the visitor's saved choice or
+// their system preference, before the first paint.
+
+:root {
+  @each $key, $value in $palette-light {
+    --color-#{$key}: #{$value};
+  }
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  @each $key, $value in $palette-dark {
+    --color-#{$key}: #{$value};
+  }
+
+  color-scheme: dark;
+}

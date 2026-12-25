@@ -1,1 +1,3 @@
 * text=auto
+# patch-package needs patches to match node_modules files byte for byte (LF).
+patches/*.patch text eol=lf

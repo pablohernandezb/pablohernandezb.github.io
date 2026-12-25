@@ -1,6 +1,8 @@
+// Titles may be an { en, es } pair. Category names are ids: their labels are
+// translated in `resume.skillCategories` in src/i18n/ui.js.
 const skills = [
   {
-    title: 'Javascript',
+    title: 'JavaScript',
     competency: 1,
     category: ['Web Development', 'Languages'],
   },
@@ -50,27 +52,27 @@ const skills = [
     category: ['Data Science', 'Tools'],
   },
   {
-    title: 'Mixed-Effects Models',
+    title: { en: 'Mixed-Effects Models', es: 'Modelos de efectos mixtos' },
     competency: 1,
     category: ['Data Science', 'Tools'],
   },
   {
-    title: 'Synthetic Control Methods',
+    title: { en: 'Synthetic Control Methods', es: 'Métodos de control sintético' },
     competency: 1,
     category: ['Data Science', 'Tools'],
   },
   {
-    title: 'Time Series Analysis',
+    title: { en: 'Time Series Analysis', es: 'Análisis de series de tiempo' },
     competency: 1,
     category: ['Data Science', 'Tools'],
   },
   {
-    title: 'Text Analysis',
+    title: { en: 'Text Analysis', es: 'Análisis de texto' },
     competency: 1,
     category: ['Data Science', 'Tools'],
   },
   {
-    title: 'Data Mining',
+    title: { en: 'Data Mining', es: 'Minería de datos' },
     competency: 1,
     category: ['Data Science'],
   },
@@ -80,17 +82,17 @@ const skills = [
     category: ['Statistics', 'Tools'],
   },
   {
-    title: 'Data Analysis',
+    title: { en: 'Data Analysis', es: 'Análisis de datos' },
     competency: 1,
     category: ['Statistics', 'Research'],
   },
   {
-    title: 'Experimental Design',
+    title: { en: 'Experimental Design', es: 'Diseño experimental' },
     competency: 1,
     category: ['Statistics', 'Research'],
   },
   {
-    title: 'Linear and Nonlinear Regression Analysis',
+    title: { en: 'Linear and Nonlinear Regression Analysis', es: 'Análisis de regresión lineal y no lineal' },
     competency: 1,
     category: ['Statistics', 'Research'],
   },
@@ -120,7 +122,7 @@ const skills = [
     category: ['Languages'],
   },
   {
-    title: 'Data Visualization',
+    title: { en: 'Data Visualization', es: 'Visualización de datos' },
     competency: 1,
     category: ['Data Science', 'Research'],
   },
@@ -130,17 +132,17 @@ const skills = [
     category: ['Data Science', 'Tools'],
   },
   {
-    title: 'Causal Inference',
+    title: { en: 'Causal Inference', es: 'Inferencia causal' },
     competency: 1,
     category: ['Statistics', 'Research'],
   },
   {
-    title: 'Network Analysis',
+    title: { en: 'Network Analysis', es: 'Análisis de redes' },
     competency: 1,
     category: ['Statistics', 'Research', 'Tools'],
   },
   {
-    title: 'Survey Design and Analysis',
+    title: { en: 'Survey Design and Analysis', es: 'Diseño y análisis de encuestas' },
     competency: 1,
     category: ['Statistics', 'Research', 'Tools'],
   },
@@ -175,67 +177,67 @@ const skills = [
     category: ['Tools'],
   },
   {
-    title: 'Spanish',
+    title: { en: 'Spanish', es: 'Español' },
     competency: 1,
     category: ['World Languages'],
   },
   {
-    title: 'English',
+    title: { en: 'English', es: 'Inglés' },
     competency: 1,
     category: ['World Languages'],
   },
   {
-    title: 'Portuguese',
+    title: { en: 'Portuguese', es: 'Portugués' },
     competency: 1,
     category: ['World Languages'],
   },
   {
-    title: 'Assertive Communication',
+    title: { en: 'Assertive Communication', es: 'Comunicación asertiva' },
     competency: 1,
     category: ['Core Competencies'],
   },
   {
-    title: 'Mentorship & Knowledge Sharing',
+    title: { en: 'Mentorship & Knowledge Sharing', es: 'Mentoría y transferencia de conocimiento' },
     competency: 1,
     category: ['Core Competencies'],
   },
   {
-    title: 'Interdisciplinary Collaboration',
+    title: { en: 'Interdisciplinary Collaboration', es: 'Colaboración interdisciplinaria' },
     competency: 1,
     category: ['Core Competencies'],
   },
   {
-    title: 'Cross-Functional Teamwork',
+    title: { en: 'Cross-Functional Teamwork', es: 'Trabajo en equipos multifuncionales' },
     competency: 1,
     category: ['Core Competencies'],
   },
   {
-    title: 'Problem-Solving',
+    title: { en: 'Problem-Solving', es: 'Resolución de problemas' },
     competency: 1,
     category: ['Core Competencies'],
   },
   {
-    title: 'Adaptability',
+    title: { en: 'Adaptability', es: 'Adaptabilidad' },
     competency: 1,
     category: ['Core Competencies'],
   },
   {
-    title: 'Resourcefulness',
+    title: { en: 'Resourcefulness', es: 'Ingenio' },
     competency: 1,
     category: ['Core Competencies'],
   },
   {
-    title: 'Critical Thinking',
+    title: { en: 'Critical Thinking', es: 'Pensamiento crítico' },
     competency: 1,
     category: ['Core Competencies'],
   },
   {
-    title: 'Continuous Learning',
+    title: { en: 'Continuous Learning', es: 'Aprendizaje continuo' },
     competency: 1,
     category: ['Core Competencies'],
   },
   {
-    title: 'Industry Awareness',
+    title: { en: 'Industry Awareness', es: 'Conocimiento de la industria' },
     competency: 1,
     category: ['Core Competencies'],
   },
@@ -270,7 +272,7 @@ const skills = [
     category: ['AI/ML'],
   },
   {
-    title: 'Large Language Models',
+    title: { en: 'Large Language Models', es: 'Modelos de lenguaje de gran escala (LLM)' },
     competency: 1,
     category: ['AI/ML', 'Data Science ', 'Research'],
   },

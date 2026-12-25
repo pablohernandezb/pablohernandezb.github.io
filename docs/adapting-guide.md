@@ -35,6 +35,25 @@ I recommend keeping the project running as you go (with `npm start`) to help cor
 1. You've finished modifying >95% of the pages. Search through the rest of the files for references to `Michael` or `Angelo` and change values to your name.
 1. Change or remove the favicon in `public/index.html`. [This](https://realfavicongenerator.net/) website may be helpful.
 
+### Translations (English / Spanish)
+
+The site is bilingual. Visitors get Spanish if their browser prefers it, and can switch with the EN / ES control in the header; their choice is remembered.
+
+- **Data files** (`src/data/**`): any text field can be a plain string (same in both languages) or an `{ en, es }` pair, e.g. `position: { en: 'Visiting Professor', es: 'Docente visitante' }`. Arrays work too: `highlights: { en: [...], es: [...] }`. A missing `es` falls back to English.
+- **Page copy** lives at the top of each page in `src/pages/` (and the sidebar in `src/components/Template/SideBar.js`) as a `content = { en: {...}, es: {...} }` object. It is markdown, so `[text](https://...)` makes a link; links starting with `/` navigate within the site.
+- **About page**: `src/data/about.md` (English) and `src/data/about.es.md` (Spanish).
+- **Short interface labels** (navigation, resume section titles, date formats, buttons) are in `src/i18n/ui.js`.
+
+If you lengthen the navigation labels, check that they still fit at `$nav-collapse-width` in `src/static/css/layout/_header.scss`.
+
+### Dark mode
+
+Colors for both themes are defined in `$palette-light` and `$palette-dark` in `src/static/css/libs/_vars.scss`; use them in styles via `palette(key)`. Visitors follow their system setting until they pick a theme with the sun/moon button.
+
+### Styles
+
+The SCSS uses Sass modules. A new partial in `src/static/css/` needs `@use` lines for the helpers it calls, e.g. `@use "../libs/functions" as *;` for `palette()`, `size()`, `font()` and `duration()`, and `@use "../libs/skel" as *;` for `breakpoint()` and `vendor()`. Then add it to `src/static/css/main.scss` with `@include meta.load-css("components/your-file");`.
+
 ### Deploy
 
 See deployment instructions [here](https://github.com/mldangelo/personal-site#deploying-to-github-pages). If you plan to use a custom url, modify `public/CNAME` and enter your URL. You can run:

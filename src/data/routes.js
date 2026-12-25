@@ -1,31 +1,32 @@
+// Labels are translated: see `nav` in src/i18n/ui.js.
 const routes = [
   {
     index: true,
-    label: 'Pablo Hernandez Borges',
+    key: 'home',
     path: '/',
   },
   {
-    label: 'About',
+    key: 'about',
     path: '/about',
   },
   {
-    label: 'Resume',
+    key: 'resume',
     path: '/resume',
   },
   {
-    label: 'Projects',
+    key: 'projects',
     path: '/projects',
   },
   {
-    label: 'Posters',
+    key: 'posters',
     path: '/posters',
   },
   {
-    label: 'Maps',
+    key: 'maps',
     path: '/maps',
   },
   {
-    label: 'Contact',
+    key: 'contact',
     path: '/contact',
   },
 ];

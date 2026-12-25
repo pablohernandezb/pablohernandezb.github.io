@@ -8,6 +8,22 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
+    <script>
+      // Apply the saved (or system) color theme before the first paint so
+      // dark mode doesn't flash white. Mirrors src/theme/ThemeContext.js.
+      (function () {
+        var theme = 'light';
+        try {
+          var stored = localStorage.getItem('theme');
+          if (stored === 'light' || stored === 'dark') {
+            theme = stored;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
     <link
       rel="apple-touch-icon"
       sizes="57x57"
