@@ -16,7 +16,7 @@ const content = {
   },
   es: {
     title: 'Proyectos',
-    description: 'Conoce los proyectos de Pablo Hernandez Borges.',
+    description: 'Conoce los proyectos de Pablo Hernández Borges.',
     subtitle: 'Una selección de proyectos de los que no me avergüenzo demasiado',
   },
 };

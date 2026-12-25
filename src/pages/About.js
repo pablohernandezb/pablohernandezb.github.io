@@ -20,7 +20,7 @@ const content = {
   },
   es: {
     title: 'Sobre mí',
-    description: 'Conoce a Pablo Hernandez Borges',
+    description: 'Conoce a Pablo Hernández Borges',
     wordCount: '(en unas {count} palabras)',
   },
 };

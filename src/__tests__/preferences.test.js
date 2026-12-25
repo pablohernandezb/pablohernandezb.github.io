@@ -7,7 +7,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { act } from 'react-dom/test-utils';
 import App from '../App';
-import { localize } from '../i18n/LanguageContext';
+import { applyLanguageFromPath, localize } from '../i18n/LanguageContext';
 
 describe('localize', () => {
   it('picks the requested language at any depth', () => {
@@ -32,6 +32,36 @@ describe('localize', () => {
   it('leaves objects that are not translations alone', () => {
     const icon = { prefix: 'fab', iconName: 'github' };
     expect(localize({ icon }, 'es')).toEqual({ icon });
+  });
+});
+
+describe('applyLanguageFromPath', () => {
+  afterEach(() => {
+    window.localStorage.clear();
+    window.history.replaceState(null, '', '/');
+  });
+
+  it('takes the language from the link and drops the prefix', () => {
+    window.history.replaceState(null, '', '/es/resume?x=1#top');
+    expect(applyLanguageFromPath()).toBe('es');
+    expect(window.location.pathname).toBe('/resume');
+    expect(window.location.search).toBe('?x=1');
+    expect(window.location.hash).toBe('#top');
+    expect(window.localStorage.getItem('language')).toBe('es');
+  });
+
+  it('turns a bare language link into the home page', () => {
+    window.history.replaceState(null, '', '/en/');
+    expect(applyLanguageFromPath()).toBe('en');
+    expect(window.location.pathname).toBe('/');
+    expect(window.localStorage.getItem('language')).toBe('en');
+  });
+
+  it('ignores paths that only start with the same letters', () => {
+    window.history.replaceState(null, '', '/essays');
+    expect(applyLanguageFromPath()).toBeNull();
+    expect(window.location.pathname).toBe('/essays');
+    expect(window.localStorage.getItem('language')).toBeNull();
   });
 });
 
@@ -79,6 +109,7 @@ describe('language and theme preferences', () => {
   it('switches the interface to Spanish and remembers the choice', async () => {
     await renderApp();
     expect(navLabels()[0]).toBe('About');
+    expect(document.querySelector('#sidebar h2')).toHaveTextContent('Pablo Hernandez Borges');
 
     await click(document.querySelector('.language-toggle button[lang="es"]'));
 
@@ -90,9 +121,12 @@ describe('language and theme preferences', () => {
     expect(document.querySelector('.language-toggle button[lang="es"]'))
       .toHaveAttribute('aria-pressed', 'true');
 
+    // The name is written with its accent in Spanish.
+    expect(document.querySelector('#sidebar h2')).toHaveTextContent('Pablo Hernández Borges');
+
     // Page content and titles follow the language too.
     await click(document.querySelector('#header .links a[href="/resume"]'));
-    expect(document.title).toContain('Currículum |');
+    expect(document.title).toBe('Currículum | Pablo Hernández Borges');
     expect(document.querySelector('.education h3')).toHaveTextContent('Educación');
   });
 

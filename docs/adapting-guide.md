@@ -54,6 +54,16 @@ Colors for both themes are defined in `$palette-light` and `$palette-dark` in `s
 
 The SCSS uses Sass modules. A new partial in `src/static/css/` needs `@use` lines for the helpers it calls, e.g. `@use "../libs/functions" as *;` for `palette()`, `size()`, `font()` and `duration()`, and `@use "../libs/skel" as *;` for `breakpoint()` and `vendor()`. Then add it to `src/static/css/main.scss` with `@include meta.load-css("components/your-file");`.
 
+### Link previews
+
+X, WhatsApp, Telegram and similar apps build link previews from static HTML (they don't run JavaScript), so each language has its own links:
+
+- `https://your-domain/es` (or `/es/resume`, etc.): Spanish preview, opens the site in Spanish.
+- `https://your-domain/en` (or `/en/resume`, etc.): English preview, opens the site in English.
+- `https://your-domain/`: English preview; the site picks the language from the visitor's browser.
+
+The English preview tags are in `public/index.html` (update the `og:*` and `twitter:*` tags with your name, domain and X handle); the Spanish ones are at the top of `scripts/build-language-pages.js`, which writes the `/en` and `/es` pages (and one folder per route) after every build. The preview images, `public/images/social-card-en.jpg` and `social-card-es.jpg`, are rendered from `scripts/social-card/card.html`: edit its text and run `npm run social-card`. Apps cache previews, so give a changed image a new file name.
+
 ### Deploy
 
 See deployment instructions [here](https://github.com/mldangelo/personal-site#deploying-to-github-pages). If you plan to use a custom url, modify `public/CNAME` and enter your URL. You can run:

@@ -1,6 +1,10 @@
 import React from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
+import { applyLanguageFromPath } from './i18n/LanguageContext';
+
+// /es/... and /en/... links pick the language, then the prefix is dropped.
+applyLanguageFromPath();
 
 // See https://reactjs.org/docs/strict-mode.html
 const StrictApp = () => (

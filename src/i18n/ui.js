@@ -4,6 +4,8 @@
 // content lives in src/data as { en, es } pairs.
 const ui = {
   en: {
+    // Site owner's name, as written in each language.
+    name: 'Pablo Hernandez Borges',
     meta: {
       description: "Pablo Hernandez Borges's personal website.",
     },
@@ -76,11 +78,12 @@ const ui = {
     },
   },
   es: {
+    name: 'Pablo Hernández Borges',
     meta: {
-      description: 'Sitio web personal de Pablo Hernandez Borges.',
+      description: 'Sitio web personal de Pablo Hernández Borges.',
     },
     nav: {
-      home: 'Pablo Hernandez Borges',
+      home: 'Pablo Hernández Borges',
       about: 'Sobre mí',
       resume: 'Currículum',
       projects: 'Proyectos',

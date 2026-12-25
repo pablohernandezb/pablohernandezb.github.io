@@ -13,7 +13,7 @@ const content = {
     body: 'Please feel free to read more [about me](/about), or you can check out my [resume](/resume), [projects](/projects), [posters](/posters), [maps](/maps), or [contact](/contact) me.',
   },
   es: {
-    description: 'Sitio web personal de Pablo Hernandez Borges. Ciencia de datos | Investigación | Ingeniería de IA',
+    description: 'Sitio web personal de Pablo Hernández Borges. Ciencia de datos | Investigación | Ingeniería de IA',
     greeting: 'print("¡Te doy la bienvenida a mi sitio!")',
     subtitle: 'Ingeniería de IA | Ingeniería de datos a gran escala y análisis causal',
     body: 'Te invito a leer más [sobre mí](/about), o puedes revisar mi [currículum](/resume), mis [proyectos](/projects), [pósteres](/posters) y [mapas](/maps), o [contactarme](/contact).',

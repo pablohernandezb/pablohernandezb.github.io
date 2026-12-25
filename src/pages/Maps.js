@@ -79,7 +79,7 @@ const content = {
   },
   es: {
     title: 'Mapas',
-    description: 'Conoce los mapas de Pablo Hernandez Borges.',
+    description: 'Conoce los mapas de Pablo Hernández Borges.',
     subtitle: 'Cartografiando el mundo, un dato a la vez',
     arcgis: {
       heading: 'Construyendo narrativas espaciales',

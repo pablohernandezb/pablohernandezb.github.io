@@ -40,7 +40,7 @@ Mi investigación se centra en el autoritarismo, los poderes legislativos, el re
 };
 
 const SideBar = () => {
-  const { localize } = useLanguage();
+  const { localize, t } = useLanguage();
   const c = localize(content);
 
   return (
@@ -50,7 +50,7 @@ const SideBar = () => {
           <img src={`${PUBLIC_URL}/images/profile.png`} alt="" />
         </Link>
         <header>
-          <h2>Pablo Hernandez Borges</h2>
+          <h2>{t('name')}</h2>
           <p>{c.role}</p>
           <p style={{ textTransform: 'lowercase' }}>
             <a href="mailto:hi@pablohernandezb.dev">hi@pablohernandezb.dev</a>
@@ -78,7 +78,7 @@ const SideBar = () => {
       <section id="footer">
         <ContactIcons />
         <p className="copyright">
-          &copy; Pablo Hernandez Borges <Link to="/">pablohernandezb.dev</Link>.
+          &copy; {t('name')} <Link to="/">pablohernandezb.dev</Link>.
         </p>
       </section>
     </section>

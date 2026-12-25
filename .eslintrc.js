@@ -53,4 +53,13 @@ module.exports = {
       },
     ],
   },
+  overrides: [
+    {
+      // Build and maintenance scripts can use devDependencies.
+      files: ['scripts/**/*.js'],
+      rules: {
+        'import/no-extraneous-dependencies': ['error', { devDependencies: true }],
+      },
+    },
+  ],
 };

@@ -1,0 +1,321 @@
+<!doctype html>
+<!--
+  Social card (link preview image) for X, WhatsApp, Telegram, LinkedIn...
+  Rendered by render.js (npm run social-card) to public/images/social-card-en.jpg
+  and, with ?lang=es, social-card-es.jpg. Edit the text in CONTENT below, then
+  re-render.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@800;900&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=block"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <style>
+      /* Same palette as the site's light theme, its default
+         ($palette-light in src/static/css/libs/_vars.scss). */
+      :root {
+        --bg: #ffffff;
+        --bg-alt: #f4f4f4;
+        --fg: #646464;
+        --fg-bold: #3c3b3b;
+        --accent: #2e59ba;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      html,
+      body {
+        background: var(--bg);
+        height: 630px;
+        overflow: hidden;
+        width: 1200px;
+      }
+
+      .card {
+        background: radial-gradient(circle at 72% 50%, var(--bg) 0%, var(--bg-alt) 80%);
+        height: 630px;
+        position: relative;
+        width: 1200px;
+      }
+
+      svg.graph {
+        inset: 0;
+        position: absolute;
+      }
+
+      .portrait {
+        border-radius: 50%;
+        height: 300px;
+        left: 712px;
+        object-fit: cover;
+        position: absolute;
+        top: 165px;
+        width: 300px;
+      }
+
+      .text {
+        left: 84px;
+        position: absolute;
+        top: 112px;
+        width: 560px;
+      }
+
+      .name {
+        color: var(--fg-bold);
+        font-family: "Raleway", sans-serif;
+        font-size: 64px;
+        font-weight: 900;
+        letter-spacing: 0.16em;
+        line-height: 1.08;
+        text-transform: uppercase;
+      }
+
+      .rule {
+        background: var(--accent);
+        height: 3px;
+        margin: 34px 0 28px;
+        width: 72px;
+      }
+
+      .role {
+        color: var(--fg-bold);
+        font-family: "Source Sans 3", sans-serif;
+        font-size: 33px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      .focus {
+        color: var(--fg);
+        font-family: "Source Sans 3", sans-serif;
+        font-size: 24px;
+        line-height: 1.45;
+        margin-top: 10px;
+      }
+
+      .url {
+        bottom: 66px;
+        color: var(--accent);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 22px;
+        font-weight: 500;
+        left: 84px;
+        position: absolute;
+      }
+
+      .url .prompt {
+        color: var(--fg);
+        opacity: 0.7;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <svg class="graph" width="1200" height="630" viewBox="0 0 1200 630"></svg>
+      <img class="portrait" src="../../public/images/profile.png" alt="" />
+      <div class="text">
+        <h1 class="name"></h1>
+        <div class="rule"></div>
+        <p class="role"></p>
+        <p class="focus"></p>
+      </div>
+      <p class="url"><span class="prompt">&gt;&gt;&gt; </span>pablohernandezb.dev</p>
+    </div>
+
+    <script>
+      // Card text, taken from the site (src/pages/Index.js, SideBar.js).
+      const CONTENT = {
+        en: {
+          name: 'Pablo<br>Hernandez<br>Borges',
+          role: 'Data Scientist &amp; Researcher',
+          focus: 'AI Engineering · Large-Scale Data Engineering<br>&amp; Causal Analytics',
+        },
+        es: {
+          name: 'Pablo<br>Hernández<br>Borges',
+          role: 'Ciencia de Datos e Investigación',
+          focus: 'Ingeniería de IA · Ingeniería de datos<br>a gran escala y análisis causal',
+        },
+      };
+      const lang = new URLSearchParams(window.location.search).get('lang') === 'es' ? 'es' : 'en';
+      const text = CONTENT[lang];
+      document.documentElement.lang = lang;
+      document.querySelector('.name').innerHTML = text.name;
+      document.querySelector('.role').innerHTML = text.role;
+      document.querySelector('.focus').innerHTML = text.focus;
+
+      // --- Background: a network graph with you at the center. ---
+      const W = 1200;
+      const H = 630;
+      const HUB = { x: 862, y: 315 }; // portrait center
+      const RING = 159; // ring around the 300px portrait
+      const INSET = 26; // frame inset
+      const svg = d3.select('svg.graph');
+
+      // Small deterministic PRNG so every render draws the same picture.
+      let seed = 11;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+      const gauss = () => {
+        let u = 0;
+        while (u === 0) u = rand();
+        return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rand());
+      };
+      const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+      const inCard = (p, margin = 44) => p.x > margin && p.x < W - margin && p.y > margin && p.y < H - margin;
+      const clearOfPortrait = (p, gap = 22) => dist(p, HUB) > RING + gap;
+      // Point on the portrait ring facing p, for links that end at the portrait.
+      const onRing = (p) => {
+        const a = Math.atan2(p.y - HUB.y, p.x - HUB.x);
+        return { x: HUB.x + RING * Math.cos(a), y: HUB.y + RING * Math.sin(a) };
+      };
+      const drawLines = (g, lines) => g
+        .append('g')
+        .selectAll('line')
+        .data(lines)
+        .join('line')
+        .attr('x1', (l) => l.p.x)
+        .attr('y1', (l) => l.p.y)
+        .attr('x2', (l) => l.q.x)
+        .attr('y2', (l) => l.q.y);
+
+      // Communities of nodes, each linked to you as the hub.
+      function drawNetwork(g) {
+        const groups = [
+          { a: -2.55, d: 345, n: 20, s: 58 },
+          { a: -1.62, d: 245, n: 13, s: 40 },
+          { a: -0.62, d: 255, n: 15, s: 42 },
+          { a: 0.55, d: 250, n: 14, s: 42 },
+          { a: 1.55, d: 245, n: 13, s: 40 },
+          { a: 2.5, d: 350, n: 20, s: 60 },
+          { a: 3.12, d: 560, n: 24, s: 85 },
+        ];
+        const nodes = [];
+        groups.forEach((c, gi) => {
+          const cx = HUB.x + Math.cos(c.a) * c.d;
+          const cy = HUB.y + Math.sin(c.a) * c.d;
+          let placed = 0;
+          for (let tries = 0; placed < c.n && tries < 3000; tries += 1) {
+            const p = { x: cx + gauss() * c.s, y: cy + gauss() * c.s * 0.8, g: gi, deg: 0 };
+            if (inCard(p) && clearOfPortrait(p) && nodes.every((q) => dist(p, q) > 17)) {
+              nodes.push(p);
+              placed += 1;
+            }
+          }
+        });
+        const edges = [];
+        const seen = new Set();
+        const link = (i, j, kind) => {
+          const k = i < j ? `${i}-${j}` : `${j}-${i}`;
+          if (i === j || seen.has(k)) return;
+          seen.add(k);
+          edges.push({ p: nodes[i], q: nodes[j], kind });
+          nodes[i].deg += 1;
+          nodes[j].deg += 1;
+        };
+        // Inside each community, every node links to its 2 nearest neighbours.
+        nodes.forEach((p, i) => {
+          nodes
+            .map((q, j) => ({ j, d: dist(p, q) }))
+            .filter((o) => o.j !== i && nodes[o.j].g === p.g)
+            .sort((x, y) => x.d - y.d)
+            .slice(0, 2)
+            .forEach((o) => link(i, o.j, 'in'));
+        });
+        // Bridges: the closest pair of nodes between neighbouring communities.
+        groups.forEach((c, gi) => {
+          const next = (gi + 1) % groups.length;
+          let best = null;
+          nodes.forEach((p, i) => {
+            if (p.g !== gi) return;
+            nodes.forEach((q, j) => {
+              if (q.g !== next) return;
+              const d = dist(p, q);
+              if (!best || d < best.d) best = { i, j, d };
+            });
+          });
+          if (best && best.d < 330) link(best.i, best.j, 'bridge');
+        });
+        // Each community's node nearest the portrait links to it.
+        const hubs = groups
+          .map((c, gi) => nodes
+            .filter((p) => p.g === gi)
+            .sort((x, y) => dist(x, HUB) - dist(y, HUB))[0])
+          .filter(Boolean);
+        hubs.forEach((p) => {
+          p.hub = true;
+          p.deg += 2;
+        });
+
+        drawLines(g, edges)
+          .attr('stroke', 'var(--accent)')
+          .attr('stroke-opacity', (e) => (e.kind === 'bridge' ? 0.4 : 0.25))
+          .attr('stroke-width', (e) => (e.kind === 'bridge' ? 1.3 : 1));
+        drawLines(g, hubs.map((p) => ({ p, q: onRing(p) })))
+          .attr('stroke', 'var(--accent)')
+          .attr('stroke-opacity', 0.6)
+          .attr('stroke-width', 1.6);
+        g.append('g')
+          .selectAll('circle')
+          .data(nodes)
+          .join('circle')
+          .attr('cx', (p) => p.x)
+          .attr('cy', (p) => p.y)
+          .attr('r', (p) => Math.min(2.5 + p.deg * 0.75, 8))
+          .attr('fill', (p) => (p.hub ? 'var(--accent)' : 'var(--bg)'))
+          .attr('stroke', 'var(--accent)')
+          .attr('stroke-width', 1.4)
+          .attr('stroke-opacity', (p) => (p.hub ? 1 : 0.75));
+      }
+
+      // Fade the background behind the text on the left so it stays readable.
+      const defs = svg.append('defs');
+      const fade = defs.append('linearGradient').attr('id', 'fade').attr('x1', 0).attr('x2', 1);
+      fade.append('stop').attr('offset', '0%').attr('stop-color', '#fff').attr('stop-opacity', 0.28);
+      fade.append('stop').attr('offset', '42%').attr('stop-color', '#fff').attr('stop-opacity', 0.4);
+      fade.append('stop').attr('offset', '62%').attr('stop-color', '#fff').attr('stop-opacity', 1);
+      defs
+        .append('mask')
+        .attr('id', 'text-fade')
+        .append('rect')
+        .attr('width', W)
+        .attr('height', H)
+        .attr('fill', 'url(#fade)');
+
+      drawNetwork(svg.append('g').attr('mask', 'url(#text-fade)'));
+
+      // Ring around the portrait.
+      svg
+        .append('circle')
+        .attr('cx', HUB.x)
+        .attr('cy', HUB.y)
+        .attr('r', RING)
+        .attr('fill', 'var(--bg)')
+        .attr('stroke', 'var(--accent)')
+        .attr('stroke-width', 2);
+
+      // Thin frame around the card.
+      svg
+        .append('rect')
+        .attr('x', INSET)
+        .attr('y', INSET)
+        .attr('width', W - 2 * INSET)
+        .attr('height', H - 2 * INSET)
+        .attr('fill', 'none')
+        .attr('stroke', 'var(--accent)')
+        .attr('stroke-opacity', 0.4)
+        .attr('stroke-width', 1);
+
+      document.body.dataset.ready = 'true';
+    </script>
+  </body>
+</html>

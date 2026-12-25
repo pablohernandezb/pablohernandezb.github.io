@@ -46,7 +46,7 @@ const content = {
   },
   es: {
     title: 'Pósteres',
-    description: 'Conoce los pósteres de Pablo Hernandez Borges.',
+    description: 'Conoce los pósteres de Pablo Hernández Borges.',
     subtitle: 'Visualizando la investigación: donde los datos se encuentran con el diseño',
     stage: {
       heading: 'Preparando el escenario',

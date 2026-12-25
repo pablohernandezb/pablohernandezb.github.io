@@ -18,8 +18,8 @@ const Main = (props) => {
       <LightboxInit />
       <ScrollToTop />
       <Helmet
-        titleTemplate="%s | Pablo Hernandez Borges"
-        defaultTitle="Pablo Hernandez Borges"
+        titleTemplate={`%s | ${t('name')}`}
+        defaultTitle={t('name')}
         defer={false}
       >
         {props.title && <title>{props.title}</title>}

@@ -22,6 +22,30 @@ const readStoredLanguage = () => {
   }
 };
 
+/**
+ * Language links: /es, /es/resume, /en/... open the site in that language, so
+ * you can share a link for a specific audience (each has its own link preview,
+ * see scripts/build-language-pages.js). Call once before React renders: it
+ * saves the language as the visitor's choice and removes the prefix from the
+ * URL, so the router and internal links work unchanged. Returns the language,
+ * or null when the URL has no language prefix.
+ */
+export const applyLanguageFromPath = () => {
+  const { pathname, search, hash } = window.location;
+  const match = pathname.match(new RegExp(`^/(${LANGUAGES.join('|')})(?=/|$)`));
+  if (!match) return null;
+
+  const lang = match[1];
+  try {
+    window.localStorage.setItem(STORAGE_KEY, lang);
+  } catch (e) {
+    // Storage unavailable: the site falls back to the browser language.
+  }
+  const rest = pathname.slice(match[0].length) || '/';
+  window.history.replaceState(window.history.state, '', `${rest}${search}${hash}`);
+  return lang;
+};
+
 // First supported language in the visitor's browser preferences.
 const detectBrowserLanguage = () => {
   const preferred = navigator.languages && navigator.languages.length

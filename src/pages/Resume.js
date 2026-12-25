@@ -42,7 +42,7 @@ const content = {
   },
   es: {
     title: 'Currículum',
-    description: 'Currículum de Pablo Hernandez Borges.',
+    description: 'Currículum de Pablo Hernández Borges.',
   },
 };
 

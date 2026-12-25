@@ -15,7 +15,7 @@ const content = {
   },
   es: {
     title: 'Contacto',
-    description: 'Contacta a Pablo Hernandez Borges por correo electrónico: hi[at]pablohernandezb.dev',
+    description: 'Contacta a Pablo Hernández Borges por correo electrónico: hi[at]pablohernandezb.dev',
     subtitle: 'No dudes en escribirme',
     body: 'Conectemos en [LinkedIn](https://www.linkedin.com/in/pablohernandezb/), revisa algunos de mis proyectos en [GitHub](https://github.com/pablohernandezb) o escríbeme a [hi[at]pablohernandezb.dev](mailto:hi@pablohernandezb.dev)',
   },
